@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#faf4ee"><title>Tiny Plans</title><link rel="stylesheet" href="gacha.css"><script defer src="gacha.js"></script><script type="module" src="machine-3d.js"></script></head>
+<body><header class="wrap bar"><a href="#mis-ideas">Mis ideas</a></header>
+<main class="wrap"><div class="hero">
+<section aria-labelledby="heading"><p class="label">Una máquina de planes</p><h1 id="heading">Tiny <em>Plans</em></h1><p class="lead">Comida, paseo o las dos cosas. Mete tus ideas en la máquina y deja que una cápsula decida el plan.</p>
+<fieldset id="categories"><legend>¿Qué te apetece?</legend>
+<label><input name="category" type="radio" value="food" checked><span>Comer</span></label>
+<label><input name="category" type="radio" value="activity"><span>Hacer algo</span></label>
+<label><input name="category" type="radio" value="both"><span>Plan completo</span></label>
+</fieldset>
+<button class="draw" type="button" id="draw">Sacar una cápsula</button><p class="turn-hint">También puedes pulsar el pomo de la máquina.</p>
+<section class="result" id="result-wrap" aria-label="Tu plan"><p class="label" id="result-label">Tu cápsula</p><div id="result" role="status" aria-live="polite" aria-atomic="true"><p>El plan aparecerá aquí.</p></div></section>
+</section>
+<div class="machine"><div class="machine-visual" aria-hidden="true">
+<div class="halo"></div><img class="machine-poster" src="machine-cozy-empty.webp" width="848" height="1060" alt="" decoding="async"><div class="floor"></div><div class="globe">
+<div class="capsules"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="plinth"><div class="plate"><div class="knob"></div></div><div class="slot"><i></i></div></div><div class="base"></div>
+<div class="poster-balls"></div>
+<svg class="poster-glass" viewBox="0 0 848 1060" aria-hidden="true">
+<defs>
+<linearGradient id="glass-color" x1="5%" x2="95%" y1="8%" y2="94%"><stop stop-color="#b9c9c4" stop-opacity=".48"/><stop offset=".48" stop-color="#f8f2e7" stop-opacity=".16"/><stop offset="1" stop-color="#9aa9a5" stop-opacity=".38"/></linearGradient>
+<linearGradient id="glass-edge" x1="2%" x2="98%" y1="0%" y2="100%"><stop stop-color="#e6e9db"/><stop offset=".55" stop-color="#8f9d96"/><stop offset="1" stop-color="#738580"/></linearGradient>
+</defs>
+<path d="M253 151C182 187 125 267 119 341c-9 87 28 163 86 205 36 26 321 27 357 1 62-45 99-117 90-207-8-80-64-157-132-189C438 166 335 166 253 151Z" fill="url(#glass-color)" stroke="url(#glass-edge)" stroke-width="8" stroke-opacity=".92" stroke-linejoin="round"/>
+<path d="M140 336c16-72 61-133 104-159m-63 177c2-60 39-124 82-156m260 297c32-22 55-55 71-91" fill="none" stroke="#fff9eb" stroke-opacity=".76" stroke-width="11" stroke-linecap="round"/>
+</svg><div class="poster-capsule"></div><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span>
+</div><button class="machine-turn" type="button" aria-label="Girar el pomo"><span aria-hidden="true"></span></button></div>
+</div>
+<section class="ideas" id="mis-ideas" aria-labelledby="my-heading">
+<div><p class="label">Tu colección</p><h2 id="my-heading">Mis ideas</h2><p>Empieza con las ideas de ejemplo o escribe las tuyas. Se guardan en este navegador; no se conectan cuentas ni se importan listas.</p>
+<form id="new-idea">
+<label for="idea-title">Nombre del plan</label><input id="idea-title" required maxlength="70" placeholder="Café y tarta, paseo por el casco…">
+<label for="idea-kind">Tipo</label><select id="idea-kind"><option value="food">Comer</option><option value="activity">Hacer algo</option></select>
+<label for="idea-url">Enlace <span>(opcional)</span></label><input type="url" id="idea-url" autocomplete="off" placeholder="https://…" maxlength="1500">
+<p class="notice" id="form-message" role="status"></p><button class="draw" type="submit">Guardar idea</button>
+</form></div>
+<div><h3 class="list-heading">Dentro de la máquina</h3><ul id="idea-list"></ul><button class="quiet" type="button" id="restore">Recuperar ideas de ejemplo</button></div>
+</section>
+</main><footer class="wrap bar"><span>Proyecto experimental</span></footer>
+</body></html>
