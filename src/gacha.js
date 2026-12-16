@@ -17,6 +17,12 @@
   const state = document.querySelector('.machine');
   const turn = state.querySelector('.machine-turn');
   const globe = state.querySelector('.poster-balls');
+  const idleFallback = state.querySelector('.machine-fallback');
+  const useFallbackFrame = () => {
+    if (idleFallback.naturalWidth) state.classList.add('fallback-frame-ready');
+  };
+  if (idleFallback.complete) useFallbackFrame();
+  else idleFallback.addEventListener('load', useFallbackFrame, { once: true });
   const spinTime = 1260;
   state.style.setProperty('--spin-time', spinTime + 'ms');
   let busy = false;
@@ -26,7 +32,7 @@
     [0,.83,1.00], [-12,.87,1.01], [157,.72,.99], [-48,.64,.99],
     [70,.60,1.01], [24,.86,1.04], [-24,.78,1.02], [58,.54,1.02],
   ];
-  const seats = [[31,45.4],[44,46.6],[57.5,44],[26.5,36.6],[49.9,37],[40.5,34.8],[64.1,36.7],[51.8,29.2]];
+  const seats = [[31.55,48.39],[40.42,51.47],[52.16,49.11],[38.19,46.11],[50.61,47.62],[58.48,46.02],[38.02,40.64],[49.38,41.64]];
   const capsules = colors.map(([hue,chroma,light], i) => {
     const node = document.createElement('i');
     node.className = 'moving-ball';
@@ -64,8 +70,8 @@
         const [tx,ty]=seats[to];
         const beat=t*2*Math.PI+i*1.14;
         const going=smooth(t);
-        const x=clamp(mix(start[0],tx,going)+Math.sin(beat)*7.5*envelope,24,66);
-        const y=clamp(mix(start[1],ty,going)-Math.abs(Math.sin(beat+.65))*(7.2+i%3)*envelope,22.5,47.5);
+        const x=clamp(mix(start[0],tx,going)+Math.sin(beat)*5.2*envelope,29,60);
+        const y=clamp(mix(start[1],ty,going)-Math.abs(Math.sin(beat+.65))*(7.5+i%3)*envelope,33,52);
         paintBall(ball,x,y,turn+((i%2 ? 110 : -140)+35*i)*going+envelope*44*Math.sin(beat), y+(i%3)*.65);
       });
       if(t<1)requestAnimationFrame(frame);

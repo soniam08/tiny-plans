@@ -20,3 +20,17 @@
 .machine:not(.has-3d)[data-state=ready] .poster-capsule{filter:drop-shadow(0 2px 2px #412923a8) hue-rotate(25deg) saturate(.83) brightness(.93)}
 .machine .poster-glass{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
 .machine.has-3d .poster-glass{display:none}
+
+
+/* La figura inicial sale de la geometría 3D original; solo cambia al lienzo cuando ya se ha dibujado. */
+.machine .halo,.machine.has-3d .halo{inset:7% -4% -4%;background:radial-gradient(ellipse,#fff5ec 8%,#f2ded69c 51%,transparent 73%)}
+.machine .machine-poster,.machine .machine-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:none;z-index:3;pointer-events:none}
+.machine .machine-fallback,.machine .poster-balls{display:none}
+.machine.fallback-frame-ready:not(.has-3d):is([data-state=spinning],[data-state=ready]) :is(.machine-fallback,.poster-balls){display:block}
+.machine.fallback-frame-ready:not(.has-3d):is([data-state=spinning],[data-state=ready]) .machine-poster{display:none}
+.machine .moving-ball{width:12.9%}
+.machine:not(.has-3d)[data-state=ready] .poster-capsule{left:37.45%;top:81.01%;width:7.3%}
+.machine .machine-turn,.machine.has-3d .machine-turn{left:38.2%;top:70.1%}
+.machine .s1,.machine.has-3d .s1{left:10%;top:30%}
+.machine .s2,.machine.has-3d .s2{right:7%;top:48%}
+.machine .s3,.machine.has-3d .s3{right:18%;top:16%}
