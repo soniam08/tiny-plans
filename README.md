@@ -21,3 +21,11 @@ Abre la dirección que indique el terminal. El comando de previsualización usa 
 - **esbuild** genera la versión estática en `dist/`. El código de Three.js conserva su aviso de licencia MIT.
 
 Proyecto de portfolio de Sonia Martínez.
+
+## Organización y pruebas
+
+- `src/ideas.js`: planes, validación de enlaces, recuperación de datos y sorteo.
+- `src/gacha.js`: formulario, estado y animación CSS.
+- `src/machine.js`: escena y animación Three.js.
+
+Ejecuta `npm test` para comprobar los planes y casos límite del sorteo.

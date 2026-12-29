@@ -1,14 +1,6 @@
+import { labels,presets,key,validKind,safeLink,readIdeas,pickIdea } from './ideas.js';
 (() => {
   'use strict';
-  const labels = { food: 'Comer', activity: 'Hacer algo' };
-  const presets = [
-    { id: 'demo-1', kind: 'food', title: 'Café y una tarta para compartir' },
-    { id: 'demo-2', kind: 'food', title: 'Tapas en un sitio que no hayamos probado' },
-    { id: 'demo-3', kind: 'food', title: 'Pícnic con algo rico de la panadería' },
-    { id: 'demo-4', kind: 'activity', title: 'Paseo por La Laguna sin mirar el reloj' },
-    { id: 'demo-5', kind: 'activity', title: 'Ver el atardecer junto al mar' },
-    { id: 'demo-6', kind: 'activity', title: 'Librería y buscar un libro para la otra persona' },
-  ];
   const byId = id => document.getElementById(id);
   const fields = { form: byId('new-idea'), title: byId('idea-title'), kind: byId('idea-kind'), link: byId('idea-url'), notice: byId('form-message') };
   const result = byId('result');
@@ -79,22 +71,7 @@
     }
     requestAnimationFrame(frame);
   }
-  const key = 'plan-al-azar-v1';
-  const validKind = value => value === 'food' || value === 'activity';
-  const safeLink = value => {
-    if (typeof value !== 'string' || !value) return '';
-    try {
-      const url = new URL(value);
-      return ['https:','http:'].includes(url.protocol) && !url.username && !url.password ? url.href : '';
-    } catch { return ''; }
-  };
-  let ideas = [...presets];
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (Array.isArray(saved)) ideas = saved.filter(x => x && typeof x.id === 'string' && typeof x.title === 'string' && x.title.trim() && validKind(x.kind)).map(x => ({
-      id: x.id, title: x.title.trim().slice(0, 70), kind: x.kind, link: safeLink(x.link),
-    }));
-  } catch {}
+  let ideas = readIdeas({getItem: name => localStorage.getItem(name)});
   const addText = (tag, text) => { const node = document.createElement(tag); node.textContent = text; return node; };
   function showIdeas() {
     list.replaceChildren();
@@ -144,9 +121,7 @@
     save();
   });
   function pick(kind) {
-    const pool = ideas.filter(idea => idea.kind === kind);
-    const candidates = pool.length > 1 ? pool.filter(idea => idea.id !== last[kind]) : pool;
-    const choice = candidates[Math.floor(Math.random() * candidates.length)];
+    const choice = pickIdea(ideas, kind, last[kind]);
     if (choice) last[kind] = choice.id;
     return choice;
   }
