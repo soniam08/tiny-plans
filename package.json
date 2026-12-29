@@ -1,5 +1,6 @@
 {
   "name": "tiny-plans",
+  "description": "RandomPlan: una máquina de cápsulas para elegir ideas al azar.",
   "private": true,
   "type": "module",
   "scripts": {

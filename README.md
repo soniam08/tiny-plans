@@ -1,4 +1,4 @@
-# Tiny Plans
+# RandomPlan
 
 Una máquina de cápsulas para decidir qué hacer hoy. Gira el pomo y saca una idea para comer, hacer algo o combinar las dos cosas. Puedes añadir tus propios planes y guardarlos en el navegador, sin cuentas ni conexión a un servicio externo.
 
